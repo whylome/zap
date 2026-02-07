@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orguzm - Запрет сборка для YouTube и Discord</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Courier+Prime:wght@400;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #000080;
+            background-image:
+                repeating-linear-gradient(
+                    0deg,
+                    transparent,
+                    transparent 2px,
+                    rgba(0, 255, 255, 0.03) 2px,
+                    rgba(0, 255, 255, 0.03) 4px
+                );
+            font-family: 'Courier Prime', monospace;
+            color: #00ff00;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Marquee header */
+        .marquee-container {
+            background: linear-gradient(90deg, #ff00ff, #00ffff, #ffff00, #ff00ff);
+            border: 3px solid #00ff00;
+            padding: 5px;
+            margin-bottom: 20px;
+            overflow: hidden;
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.8);
+        }
+
+        .marquee {
+            font-family: 'VT323', monospace;
+            font-size: 28px;
+            color: #000;
+            font-weight: bold;
+            animation: scroll-left 20s linear infinite;
+            white-space: nowrap;
+        }
+
+        @keyframes scroll-left {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+
+        /* Main header */
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        h1 {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 48px;
+            color: #00ffff;
+            text-shadow:
+                0 0 3px #00ffff,
+                3px 3px 0px #ff00ff;
+            margin-bottom: 15px;
+        }
+
+        .subtitle {
+            font-family: 'VT323', monospace;
+            font-size: 28px;
+            color: #ffff00;
+            text-shadow: 2px 2px 0px #ff00ff;
+            margin-bottom: 10px;
+        }
+
+        .tagline {
+            font-family: 'VT323', monospace;
+            font-size: 20px;
+            color: #00ff00;
+            margin-top: 15px;
+        }
+
+        /* Navigation */
+        nav {
+            background: linear-gradient(180deg, #008080, #004040);
+            border: 3px ridge #00ffff;
+            padding: 15px;
+            margin-bottom: 25px;
+            box-shadow: 5px 5px 0px #ff00ff;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: #ffff00;
+            text-decoration: none;
+            font-family: 'VT323', monospace;
+            font-size: 20px;
+            padding: 8px 15px;
+            border: 2px outset #00ff00;
+            background: #006666;
+            display: inline-block;
+            transition: all 0.1s;
+        }
+
+        nav a:hover {
+            background: #00ffff;
+            color: #000;
+            border-style: inset;
+            transform: translateY(2px);
+        }
+
+        /* Main content */
+        .main-content {
+            background: rgba(0, 0, 0, 0.7);
+            border: 3px solid #00ff00;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow:
+                0 0 20px rgba(0, 255, 0, 0.4),
+                inset 0 0 20px rgba(0, 255, 0, 0.1);
+        }
+
+        h2 {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 24px;
+            color: #ff00ff;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 0px #00ffff;
+            border-bottom: 2px dashed #00ffff;
+            padding-bottom: 10px;
+        }
+
+        h3 {
+            font-family: 'VT323', monospace;
+            font-size: 22px;
+            color: #ffff00;
+            margin: 15px 0 10px 0;
+        }
+
+        p {
+            line-height: 1.6;
+            margin-bottom: 15px;
+            color: #00ff00;
+            font-size: 16px;
+        }
+
+        /* Download section */
+        .download-hero {
+            background: linear-gradient(135deg, rgba(128, 0, 128, 0.5), rgba(0, 128, 128, 0.5));
+            border: 4px ridge #ffff00;
+            padding: 40px;
+            margin: 30px 0;
+            text-align: center;
+            box-shadow: 0 0 30px rgba(255, 255, 0, 0.6);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .download-hero::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 10px,
+                rgba(255, 255, 0, 0.05) 10px,
+                rgba(255, 255, 0, 0.05) 20px
+            );
+            animation: slide 20s linear infinite;
+        }
+
+        @keyframes slide {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50%, 50%); }
+        }
+
+        .download-hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .download-title {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 32px;
+            color: #00ffff;
+            margin-bottom: 20px;
+            text-shadow: 
+                0 0 10px #00ffff,
+                3px 3px 0px #ff00ff;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .download-description {
+            font-family: 'VT323', monospace;
+            font-size: 24px;
+            color: #ffff00;
+            margin-bottom: 30px;
+            line-height: 1.4;
+        }
+
+        .download-features {
+            margin: 25px 0;
+            text-align: left;
+            display: inline-block;
+        }
+
+        .feature-item {
+            font-family: 'VT323', monospace;
+            font-size: 20px;
+            color: #00ff00;
+            margin: 10px 0;
+            padding-left: 30px;
+            position: relative;
+        }
+
+        .feature-item::before {
+            content: "►";
+            position: absolute;
+            left: 0;
+            color: #ff00ff;
+            animation: blinker 1.5s linear infinite;
+        }
+
+        /* Blink effect */
+        .blink {
+            animation: blinker 1.5s linear infinite;
+        }
+
+        @keyframes blinker {
+            50% { opacity: 0; }
+        }
+
+        /* Buttons */
+        .btn-y2k {
+            background: linear-gradient(180deg, #00ff00, #008000);
+            border: 3px outset #00ff00;
+            color: #000;
+            padding: 10px 20px;
+            font-family: 'VT323', monospace;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            margin: 5px;
+            box-shadow: 3px 3px 0px #004000;
+            transition: all 0.1s;
+        }
+
+        .btn-y2k:hover {
+            background: linear-gradient(180deg, #ffff00, #ff8800);
+            border-style: inset;
+            transform: translate(2px, 2px);
+            box-shadow: 1px 1px 0px #004000;
+        }
+
+        .btn-download {
+            background: linear-gradient(180deg, #ff00ff, #8800ff);
+            border: 4px outset #ff00ff;
+            color: #fff;
+            padding: 20px 40px;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 24px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            margin: 20px;
+            box-shadow: 5px 5px 0px #440044;
+            transition: all 0.2s;
+            animation: glow 2s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% {
+                box-shadow: 5px 5px 0px #440044, 0 0 20px rgba(255, 0, 255, 0.5);
+            }
+            50% {
+                box-shadow: 5px 5px 0px #440044, 0 0 40px rgba(255, 0, 255, 0.9);
+            }
+        }
+
+        .btn-download:hover {
+            background: linear-gradient(180deg, #00ffff, #0088ff);
+            border-color: #00ffff;
+            transform: translate(3px, 3px) scale(1.05);
+            box-shadow: 2px 2px 0px #440044, 0 0 50px rgba(0, 255, 255, 0.9);
+        }
+
+        /* Info boxes */
+        .info-box {
+            background: rgba(0, 50, 50, 0.6);
+            border: 3px ridge #00ffff;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .info-box h3 {
+            color: #00ffff;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+
+        .info-box p, .info-box ul {
+            color: #00ff00;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        .info-box ul {
+            list-style: none;
+            padding-left: 20px;
+        }
+
+        .info-box li {
+            margin: 8px 0;
+            position: relative;
+        }
+
+        .info-box li::before {
+            content: "●";
+            color: #ff00ff;
+            position: absolute;
+            left: -15px;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.8);
+            border: 2px solid #ff00ff;
+            margin-top: 30px;
+            font-family: 'VT323', monospace;
+            font-size: 18px;
+        }
+
+        /* Animated stars */
+        .star {
+            position: fixed;
+            width: 2px;
+            height: 2px;
+            background: #fff;
+            border-radius: 50%;
+            animation: twinkle 3s ease-in-out infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0; }
+            50% { opacity: 1; }
+        }
+
+        .sparkle {
+            display: inline-block;
+            animation: sparkle 1s ease-in-out infinite;
+        }
+
+        @keyframes sparkle {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            50% { transform: scale(1.2) rotate(180deg); }
+        }
+
+        /* Section dividers */
+        .divider {
+            height: 3px;
+            background: linear-gradient(90deg, #ff00ff, #00ffff, #ffff00);
+            margin: 30px 0;
+            box-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated stars -->
+    <script>
+        for (let i = 0; i < 50; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.animationDelay = Math.random() * 3 + 's';
+            document.body.appendChild(star);
+        }
+    </script>
+
+    <div class="marquee-container">
+        <div class="marquee">*** ORGUZM ZAPRET СБОРКА *** РАЗБЛОКИРОВКА YOUTUBE И DISCORD *** РАБОТАЕТ НА WINDOWS *** СКАЧАТЬ БЕСПЛАТНО ***</div>
+    </div>
+
+    <div class="container">
+        <header>
+            <h1>Orguzm</h1>
+            <p class="subtitle">[ Zapret Build ]</p>
+            <p class="tagline">Сборка Запрета для разблокировки YouTube и Discord</p>
+        </header>
+
+        <nav>
+            <ul>
+                <li><a href="#download">СБОРКА</a></li>
+            </ul>
+        </nav>
+
+        <section id="download" class="download-hero">
+            <div class="download-hero-content">
+                <div class="download-title">
+                    <span class="blink">⚡</span> ЗАПРЕТ СБОРКА <span class="blink">⚡</span>
+                </div>
+                <div class="download-description">
+                    Готовая сборка для обхода блокировок YouTube и Discord<br>
+                    Простая установка • Работает из коробки • Бесплатно
+                </div>
+                
+                <div class="download-features">
+                    <div class="feature-item">Разблокирует YouTube без VPN</div>
+                    <div class="feature-item">Восстанавливает доступ к Discord</div>
+                    <div class="feature-item">Не требует сложной настройки</div>
+                    <div class="feature-item">Работает на Windows</div>
+                </div>
+
+                <a href="https://www.dropbox.com/scl/fi/745gyfehwzx8l4cgsxzl2/zap.zip?rlkey=m29ivbzwzn9960m0es4zoaysj&st=2ua4a2cx&dl=1" class="btn-download">
+                    СКАЧАТЬ СБОРКУ
+                </a>
+            </div>
+        </section>
+
+        <div class="divider"></div>
+
+        <section class="main-content">
+            <h2><span class="sparkle">~</span> Что такое Zapret? <span class="sparkle">~</span></h2>
+            <div class="info-box">
+                <h3>О программе</h3>
+                <p>Zapret (Запрет) — это инструмент для обхода DPI (Deep Packet Inspection) блокировок. Данная сборка уже настроена и готова к использованию для разблокировки YouTube и Discord.</p>
+            </div>
+
+            <div class="info-box">
+                <h3>Как использовать</h3>
+                <ul>
+                    <li>Скачайте архив по кнопке выше</li>
+                    <li>Распакуйте в любую папку на вашем компьютере</li>
+                    <li>Запустите файл установки из архива</li>
+                    <li>Следуйте инструкциям в README файле</li>
+                    <li>Наслаждайтесь доступом к заблокированным сервисам</li>
+                </ul>
+            </div>
+
+            <div class="info-box">
+                <h3>Требования</h3>
+                <ul>
+                    <li>Операционная система: Windows 7/8/10/11</li>
+                    <li>Права администратора для установки</li>
+                    <li>Активное интернет-соединение</li>
+                </ul>
+            </div>
+        </section>
+
+        <footer>
+            <p style="margin-top: 15px;">
+                © 2025 Orguzm. Сборка предоставляется "как есть".
+            </p>
+            <p style="margin-top: 10px; font-size: 14px; color: #ffff00;">
+                Используйте на свой риск. Автор не несёт ответственности за использование.
+            </p>
+   
